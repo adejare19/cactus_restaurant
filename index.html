@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cactus Restaurant — Refined Dining, Island Side</title>
+  <meta name="description" content="Cactus Restaurant brings refined dining to Victoria Island, Lagos with acclaimed favourites, elegant ambience and polished service."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+/* ═══════════════════════════════════════════════════════════
+   PERN BASE STYLESHEET
+   Layout primitives only. No colors. No fonts. No personality.
+   Personality comes from the vibe block injected per-demo.
+   ═══════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: var(--body-weight);
+  line-height: var(--line-height-body);
+  overflow-x: hidden;
+}
+
+/* ── Spacing scale ── */
+:root {
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+}
+
+/* ── Typography scale ── */
+:root {
+  --text-xs:   11px;
+  --text-sm:   13px;
+  --text-base: 15px;
+  --text-md:   18px;
+  --text-lg:   24px;
+  --text-xl:   32px;
+  --text-2xl:  48px;
+  --text-3xl:  64px;
+  --text-4xl:  96px;
+}
+
+/* ── Section base ── */
+.section {
+  padding: var(--section-padding-y) var(--section-padding-x);
+}
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── Eyebrow label ── */
+.eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-4);
+}
+
+/* ── Section headline ── */
+.section-headline {
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-xl), 5vw, var(--text-3xl));
+  font-weight: var(--heading-weight);
+  line-height: var(--line-height-heading);
+  color: var(--color-text);
+  margin-bottom: var(--space-5);
+}
+
+.section-headline em {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.section-sub {
+  color: var(--color-muted);
+  font-size: var(--text-base);
+  max-width: 540px;
+  line-height: var(--line-height-body);
+}
+
+.section-header {
+  margin-bottom: var(--space-8);
+}
+
+/* ── Nav ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-5) var(--space-8);
+  background: linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, transparent 100%);
+  transition: background 0.3s, backdrop-filter 0.3s;
+}
+nav.scrolled {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(12px);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--heading-weight);
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: 0.3px;
+}
+.nav-links { display: flex; gap: var(--space-7); list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: var(--text-xs);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--color-accent); }
+.nav-cta {
+  background: var(--color-accent) !important;
+  color: var(--color-bg) !important;
+  padding: var(--space-3) var(--space-5) !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 500 !important;
+}
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 1px; background: var(--color-text); display: block; }
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  padding: var(--space-4) var(--space-7);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s;
+  border: none; cursor: pointer; font-family: var(--font-body);
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+.btn-ghost {
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,0.35);
+  color: #fff;
+  padding: var(--space-4) var(--space-7);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+.btn-ghost:hover { border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-1px); }
+
+/* ── Stats bar ── */
+.stats-bar {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.stat-item {
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+  border-right: 1px solid var(--color-border);
+}
+.stat-item:last-child { border-right: none; }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--heading-weight);
+  color: var(--color-accent);
+  line-height: 1;
+}
+.stat-label {
+  font-size: var(--text-xs);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-top: var(--space-2);
+}
+
+/* ── Testimonials ── */
+.testimonials { background: var(--color-surface); }
+.testimonials-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+.testimonial-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-7) var(--space-6);
+  text-align: left;
+  position: relative;
+}
+.testimonial-card::before {
+  content: '"';
+  font-family: var(--font-display);
+  font-size: 72px; line-height: 0.8;
+  color: var(--color-accent); opacity: 0.25;
+  position: absolute; top: 20px; left: 24px;
+}
+.testimonial-text { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.75; margin-top: var(--space-5); }
+.testimonial-author { margin-top: var(--space-5); display: flex; align-items: center; gap: var(--space-3); }
+.testimonial-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--color-accent); }
+.testimonial-name { font-size: var(--text-sm); font-weight: 500; color: var(--color-text); }
+.testimonial-meta { font-size: var(--text-xs); color: var(--color-muted); }
+.stars { color: var(--color-accent); font-size: var(--text-xs); letter-spacing: 2px; margin-bottom: var(--space-1); }
+
+/* ── Contact ── */
+.contact { background: var(--color-bg); }
+.contact-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-10); align-items: start;
+}
+.contact-detail { display: flex; gap: var(--space-4); margin-bottom: var(--space-6); align-items: flex-start; }
+.contact-icon { color: var(--color-accent); font-size: var(--text-md); flex-shrink: 0; margin-top: 2px; }
+.contact-label { font-size: var(--text-xs); letter-spacing: 2px; text-transform: uppercase; color: var(--color-muted); }
+.contact-value { font-size: var(--text-base); color: var(--color-text); margin-top: var(--space-1); }
+.contact-form { display: flex; flex-direction: column; gap: var(--space-4); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.form-group { display: flex; flex-direction: column; gap: var(--space-2); }
+.form-group label { font-size: var(--text-xs); letter-spacing: 2px; text-transform: uppercase; color: var(--color-muted); }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { border-color: var(--color-accent); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-group select option { background: var(--color-surface); }
+.form-submit {
+  background: var(--color-accent); color: var(--color-bg);
+  border: none; padding: var(--space-4) var(--space-7);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body); font-size: var(--text-sm); font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; transition: opacity 0.2s; align-self: flex-start;
+}
+.form-submit:hover { opacity: 0.88; }
+
+/* ── Footer ── */
+footer {
+  background: rgba(0,0,0,0.95);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-8);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-logo { font-family: var(--font-display); font-size: var(--text-md); color: var(--color-text); text-decoration: none; }
+.footer-copy { font-size: var(--text-xs); color: var(--color-muted); }
+.footer-links { display: flex; gap: var(--space-5); }
+.footer-links a { font-size: var(--text-xs); color: var(--color-muted); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--color-accent); }
+
+/* ── Scroll reveal ── */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  nav { padding: var(--space-4) var(--space-5); }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .section { padding: var(--space-9) var(--space-5); }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .stat-item { border-bottom: 1px solid var(--color-border); }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; gap: var(--space-8); }
+  .form-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: var(--space-5); text-align: center; }
+}
+@media (max-width: 480px) {
+  .hero-actions { flex-direction: column; align-items: center; }
+}
+
+
+      :root {
+        /* Colors */
+        --color-bg:      #0C0B09;
+        --color-surface: #181510;
+        --color-border:  rgba(255,255,255,0.07);
+        --color-text:    #F6F0E6;
+        --color-muted:   #8C7D68;
+        --color-accent:  #C9A84C;
+
+        /* Typography */
+        --font-display:  'Cormorant Garamond', Georgia, serif;
+        --font-body:     'DM Sans', system-ui, sans-serif;
+        --heading-weight: 300;
+        --body-weight:    300;
+        --line-height-heading: 1.05;
+        --line-height-body:    1.7;
+        --eyebrow-tracking:    4px;
+
+        /* Shape */
+        --radius-sm:  2px;
+        --radius-md:  2px;
+        --radius-lg:  4px;
+
+        /* Layout */
+        --section-padding-y: 140px;
+        --section-padding-x: 64px;
+        --gap-density: 96px;
+      }
+    
+:root { --hero-direction: row; }
+  </style>
+</head>
+<body class="vibe-editorial">
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="/pern/demos/cactus-restaurant/logo.png" alt="logo" height="50px" width="60px" loading="lazy"/>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact" class="nav-cta">Reserve</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<!-- HERO: MINIMAL — performance-first. Light bg, clean type, no heavy images. -->
+<section class="hero hero-minimal" id="home">
+  <div class="hero-minimal-content reveal">
+    <p class="eyebrow">Victoria Island, Lagos · Est. 2011</p>
+    <h1 class="hero-minimal-headline">Refined Island Dining<br><em>Table Awaits</em></h1>
+    <p class="hero-minimal-sub">Cactus Restaurant serves polished cuisine and calm sophistication in the heart of Victoria Island, Lagos.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <a href="#contact" class="btn-ghost">Book a Table</a>
+    </div>
+  </div>
+  <div class="hero-minimal-image">
+    <img src="https://scontent.flos2-1.fna.fbcdn.net/v/t39.30808-6/476775834_1203056898069054_7263719695050919886_n.jpg?stp=c342.0.1365.1365a_dst-jpg_s206x206_tt6&_nc_cat=109&ccb=1-7&_nc_sid=8f740e&_nc_ohc=zr6ecZoKMz8Q7kNvwHfAxPc&_nc_oc=Adp8tI5QMG_nz43f1JaIKy24rPJyDGgWbD8UYevqxq274RH63uZaU0x9jpUW7nCnzNk&_nc_zt=23&_nc_ht=scontent.flos2-1.fna&_nc_gid=UtC5i8lgdJLKUtvQvxAdXA&_nc_ss=7b289&oh=00_Af7HVFajJtKpsrSaJ-pzfE7C3vLOjL0IfA0pR1n9wKazDA&oe=6A062E73" alt="Cactus Restaurant" loading="lazy"/>
+  </div>
+</section>
+
+<style>
+.hero-minimal {
+  min-height: 92vh; padding-top: 80px;
+  display: grid; grid-template-columns: 1.1fr 0.9fr;
+  background: var(--color-bg); align-items: center;
+  gap: 0;
+}
+.hero-minimal-content {
+  padding: var(--space-9) var(--space-7) var(--space-9) var(--section-padding-x);
+}
+.hero-minimal-headline {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 72px);
+  font-weight: var(--heading-weight);
+  line-height: var(--line-height-heading);
+  color: var(--color-text);
+  margin-bottom: var(--space-5);
+}
+.hero-minimal-headline em { font-style: italic; color: var(--color-accent); }
+.hero-minimal-sub {
+  font-size: var(--text-base); color: var(--color-muted);
+  max-width: 400px; margin-bottom: var(--space-6);
+  line-height: var(--line-height-body);
+}
+.hero-minimal-image {
+  height: 100%; min-height: 500px; overflow: hidden;
+}
+.hero-minimal-image img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block;
+}
+/* Performance note: hero is lazy-loaded, image is right side only */
+@media (max-width: 900px) {
+  .hero-minimal { grid-template-columns: 1fr; }
+  .hero-minimal-image { height: 45vh; min-height: unset; }
+  .hero-minimal-content { padding: var(--space-9) var(--space-5) var(--space-6); }
+}
+</style>
+
+<!-- STATS BAR — Sequenceable. Place anywhere in the flow. -->
+<div class="stats-bar reveal">
+  <div class="stat-item reveal">
+    <div class="stat-number">13+</div>
+    <div class="stat-label">Years in VI</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">4.4★</div>
+    <div class="stat-label">Guest Rating</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">18</div>
+    <div class="stat-label">Signature Dishes</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">96</div>
+    <div class="stat-label">Seats Available</div>
+  </div>
+</div>
+
+<!-- ABOUT: STORY — image + multi-paragraph narrative. Warm/premium. -->
+<section class="section about-story" id="about">
+  <div class="about-story-grid">
+    <div class="about-story-image reveal">
+      <img src="https://scontent.flos3-2.fna.fbcdn.net/v/t1.6435-9/121725679_1720686751427529_6848034248205254011_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=06a7ca&_nc_ohc=4sGv5TfKJsgQ7kNvwHf9u1w&_nc_oc=AdobU8r-tFf2R4W6m9L2mOIO-eEcofT3CZsWmyawhiiajqH13GdPkG49zqrT-pBTeoc&_nc_zt=23&_nc_ht=scontent.flos3-2.fna&_nc_gid=hSL83UaM6UhSvVrMs-sXXQ&_nc_ss=7b289&oh=00_Af4ZQo49VDsGcFmYvbPehJyXQChYS2Y0iWSAQX_ZXmzNPA&oe=6A27D64F" alt="Cactus Restaurant"/>
+      <div class="about-story-image-border"></div>
+    </div>
+    <div class="about-story-body reveal">
+      <p class="eyebrow">Our Story</p>
+      <h2 class="section-headline">Cactus Restaurant, Rooted in Victoria Island</h2>
+      <p class="about-story-p">Cactus Restaurant was established to offer Victoria Island, Lagos a dining room that feels both cosmopolitan and distinctly local. Over the years, we have become a trusted address for business lunches, evening meetings and unhurried dinners in Victoria Island, Lagos. Established in 2011, we have become a trusted name in Victoria Island, Lagos.</p>
+      <p class="about-story-p">Our kitchen balances continental technique with flavours that resonate in Lagos, from expertly grilled seafood to thoughtfully composed Nigerian favourites. Every plate is guided by quality produce, disciplined preparation and service that understands the pace of professional life.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">✦</div>
+          <div>
+            <div class="about-feature-title">Business Lunches</div>
+            <div class="about-feature-desc">Efficient midday service designed for meetings, hosting and polished client dining.</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">✦</div>
+          <div>
+            <div class="about-feature-title">Seafood Focus</div>
+            <div class="about-feature-desc">Fresh fish, prawns and calamari prepared with clean, confident flavours.</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">✦</div>
+          <div>
+            <div class="about-feature-title">Editorial Ambience</div>
+            <div class="about-feature-desc">A composed dining room with elegant details and understated island character.</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">✦</div>
+          <div>
+            <div class="about-feature-title">Private Hosting</div>
+            <div class="about-feature-desc">Ideal for executive dinners, celebrations and discreet corporate gatherings.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about-story { background: var(--color-bg); }
+.about-story-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--gap-density); align-items: center;
+}
+.about-story-image { position: relative; }
+.about-story-image img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-sm); display: block; }
+.about-story-image-border {
+  position: absolute; bottom: -20px; right: -20px;
+  width: 55%; aspect-ratio: 1;
+  border: 1px solid var(--color-accent); opacity: 0.5; z-index: -1;
+}
+.about-story-p { color: var(--color-muted); font-size: var(--text-base); line-height: 1.85; margin-bottom: var(--space-5); }
+.about-features { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-top: var(--space-7); }
+.about-feature { display: flex; gap: var(--space-3); align-items: flex-start; }
+.about-feature-icon { color: var(--color-accent); font-size: var(--text-md); flex-shrink: 0; }
+.about-feature-title { font-size: var(--text-sm); font-weight: 500; color: var(--color-text); }
+.about-feature-desc { font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-1); line-height: 1.5; }
+@media (max-width: 900px) {
+  .about-story-grid { grid-template-columns: 1fr; gap: var(--space-8); }
+  .about-story-image-border { display: none; }
+}
+</style>
+
+<!-- GALLERY: MOSAIC — 3-column uneven grid. Visual depth. -->
+<section class="section gallery-mosaic" id="gallery">
+  <div class="experience-inner section-inner">
+    <div class="section-header reveal">
+      <p class="eyebrow">The Experience</p>
+      <h2 class="section-headline">A Closer Look Inside</h2>
+    </div>
+    <div class="mosaic-grid">
+      <div class="mosaic-item mosaic-tall reveal">
+        <img src="https://scontent.flos2-1.fna.fbcdn.net/v/t1.6435-9/121691018_1718088951687309_379796905968905994_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=06a7ca&_nc_ohc=SE27AAtskB4Q7kNvwFhibtf&_nc_oc=AdoyHwY3-aG6p__308FLu3R95pVPMMSrt9JPCxry2xw1dRSHca5VrqDIuXAbE_TK-Jw&_nc_zt=23&_nc_ht=scontent.flos2-1.fna&_nc_gid=M-wlkNJwaQ8W0k0mGSunCw&_nc_ss=7b289&oh=00_Af6iw4beS5d8axeqHu4Sq2x7C6Wj9jrL2h6aQNqnsBqjbA&oe=6A27FAC2" alt="Dining experience" loading="lazy"/>
+      </div>
+      <div class="mosaic-item reveal">
+        <img src="https://scontent.flos3-2.fna.fbcdn.net/v/t1.6435-9/121668628_1718849851611219_2221964638740231717_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=06a7ca&_nc_ohc=XJdq34hSM4QQ7kNvwG56-8-&_nc_oc=AdovK5a7PxiuCG4I4KMM9lp7a6G2L9u0TS4WO84-vE97tpbMV1SIMeCg0n9bcFT5W7c&_nc_zt=23&_nc_ht=scontent.flos3-2.fna&_nc_gid=vG2ndoqtKBd79X1gOVo4zQ&_nc_ss=7b289&oh=00_Af7NAdCwSN7eDyUa1Wx8tKHrwUH0A7Kt94KC4HqvWG7gCQ&oe=6A27DDF9" alt="Our cuisine" loading="lazy"/>
+      </div>
+      <div class="mosaic-item reveal">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipMKuHyGImUlp1zW5oVsC2h1SIe44v_oVVpw1P5N=s1360-w1360-h1020-rw" alt="Our ambience" loading="lazy"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gallery-mosaic { background: var(--color-bg); }
+.mosaic-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: var(--space-7);
+}
+.mosaic-item { overflow: hidden; position: relative; }
+.mosaic-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+.mosaic-item:hover img { transform: scale(1.03); }
+.mosaic-item { aspect-ratio: 16/9; }
+.mosaic-tall { aspect-ratio: 3/4; grid-row: span 2; }
+@media (max-width: 900px) {
+  .mosaic-grid { grid-template-columns: 1fr; }
+  .mosaic-tall { aspect-ratio: 16/9; grid-row: span 1; }
+}
+</style>
+
+<!-- MENU: LIST CLASSIC — text-focused, fast loading, no heavy images. Minimal/performance. -->
+<section class="section menu-list-section" id="menu">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <p class="eyebrow">What We Serve</p>
+      <h2 class="section-headline">Signatures from Our Kitchen</h2>
+      <p class="section-sub">A curated menu of elevated seafood, grills and Nigerian classics.</p>
+    </div>
+    <div class="menu-list">
+      <div class="menu-list-item reveal">
+        <div class="menu-list-image"><img src="https://scontent.flos2-1.fna.fbcdn.net/v/t1.6435-9/122941711_1731684626994408_6751164271966034124_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=06a7ca&_nc_ohc=CncItwe356AQ7kNvwGjCUfe&_nc_oc=AdrLl2v70QPlB1GvLdw2sM9nrPxH3N1O4jCMwV88C9SE_yPp44Quh1A4DOZ9R2x5a0Q&_nc_zt=23&_nc_ht=scontent.flos2-1.fna&_nc_gid=aGOcqyn2Ja1Q_eUxYgyCiQ&_nc_ss=7b289&oh=00_Af6inRfTc7rcV1LLIcs1agyFpGb0YDrNU-JBY_pyG3kGTQ&oe=6A27F5BB" alt="Grilled Jumbo Prawns" loading="lazy"/></div>
+        <div class="menu-list-body">
+          <span class="menu-list-tag">Signature</span>
+          <div class="menu-list-name">Halloween Cupcake</div>
+          <div class="menu-list-desc">A decorated chocolate cupcake with dark/black buttercream frosting, topped with fondant pumpkins and a "R.I.P." tombstone decoration. </div>
+        </div>
+        <div class="menu-list-price">₦32,500</div>
+      </div>
+      <div class="menu-list-item reveal">
+        <div class="menu-list-image"><img src="https://scontent.flos3-2.fna.fbcdn.net/v/t1.6435-9/121439126_1716853158477555_999420060300484170_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=06a7ca&_nc_ohc=xaMIwx13LrcQ7kNvwE3Zt80&_nc_oc=AdpErM7cobPJN9OUtAX4pMTM9v0DPrw9zWsUXMvX_klemsgupfFtAI1pkpJmKuGxCw4&_nc_zt=23&_nc_ht=scontent.flos3-2.fna&_nc_gid=A1lREQGCKBxODd5xIWR7qQ&_nc_ss=7b289&oh=00_Af7O75l7_47iClZX_kfi0JX1KlzPwHT-aQ4Rs9zAiR3MPw&oe=6A27FF35" alt="Seafood Okra" loading="lazy"/></div>
+        <div class="menu-list-body">
+          <span class="menu-list-tag">Chef's Pick</span>
+          <div class="menu-list-name">Club Sandwich with Fries</div>
+          <div class="menu-list-desc">
+A classic multi-layered club sandwich cut into quarters and held with skewers, filled with turkey/chicken, bacon, egg, lettuce, tomato, and mayo. Served with golden French fries and dipping sauces (mayo and ketchup).</div>
+        </div>
+        <div class="menu-list-price">₦24,000</div>
+      </div>
+      <div class="menu-list-item reveal">
+        <div class="menu-list-image"><img src="https://scontent.flos2-1.fna.fbcdn.net/v/t1.6435-9/121613673_1719748794854658_1669386272981239554_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=06a7ca&_nc_ohc=X70WqcDJ-SEQ7kNvwGDD9IM&_nc_oc=AdppsYSSlqJSxv3qKWZofTFQ0OM8pIE7aYFpybwzhfuD_X9ijPJ2df79tO1Y0Rlbpac&_nc_zt=23&_nc_ht=scontent.flos2-1.fna&_nc_gid=Xd3FiXl7aJfX8fJi5iFc1Q&_nc_ss=7b289&oh=00_Af52inolEbqkMuiMj4J3aCHYXWDy5Ada5frbMZq5ReFBIg&oe=6A27F784" alt="Pepper Crusted Salmon" loading="lazy"/></div>
+        <div class="menu-list-body">
+          <span class="menu-list-tag">Fan Favourite</span>
+          <div class="menu-list-name">Fast Food Spread</div>
+          <div class="menu-list-desc">casual spread featuring: Hot dogs drizzled with ketchup,Fried snacks,French fries</div>
+        </div>
+        <div class="menu-list-price">₦29,500</div>
+      </div>
+      <div class="menu-list-item reveal">
+        <div class="menu-list-image"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&h=800&fit=crop&q=80&auto=format" alt="Lobster Pasta" loading="lazy"/></div>
+        <div class="menu-list-body">
+          <span class="menu-list-tag">New</span>
+          <div class="menu-list-name">Kilishi / Suya Platter</div>
+          <div class="menu-list-desc">Suya-style chicken Served with French fries, sliced red onions, tomatoes, a spicy pepper sauce, and a side of pasta salad</div>
+        </div>
+        <div class="menu-list-price">₦38,000</div>
+      </div>
+      <div class="menu-list-item reveal">
+        <div class="menu-list-image"><img src="https://scontent.flos3-2.fna.fbcdn.net/v/t1.6435-9/123685434_1734596673369870_8571687561337679191_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=06a7ca&_nc_ohc=0EIfT014gjkQ7kNvwFpMt0-&_nc_oc=Adpr2bT8caqLtADhZQRPSnLpfKqHXhFNceyeWl3kx-HC-d2I0ZDPlROMggwWR7Gz5GA&_nc_zt=23&_nc_ht=scontent.flos3-2.fna&_nc_gid=TILQG8U8KaUtOWCKwh7o8g&_nc_ss=7b289&oh=00_Af6spYMbIqA_0m3oxflXgFAgid6FFRyMA5YhOEBwBZCDPg&oe=6A27CF85" alt="Beef Suya Tenderloin" loading="lazy"/></div>
+        <div class="menu-list-body">
+          <span class="menu-list-tag">Popular</span>
+          <div class="menu-list-name">Beef Suya Tenderloin</div>
+          <div class="menu-list-desc">Premium tenderloin with suya spice and plantain.</div>
+        </div>
+        <div class="menu-list-price">₦27,500</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.menu-list-section { background: var(--color-surface); }
+.menu-list { display: flex; flex-direction: column; }
+.menu-list-item {
+  display: grid; grid-template-columns: 100px 1fr auto;
+  gap: var(--space-5); align-items: center;
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.menu-list-item:last-child { border-bottom: none; }
+.menu-list-image { width: 100px; height: 80px; overflow: hidden; border-radius: var(--radius-sm); flex-shrink: 0; }
+.menu-list-image img { width: 100%; height: 100%; object-fit: cover; }
+.menu-list-tag {
+  font-size: var(--text-xs); letter-spacing: 2px;
+  text-transform: uppercase; color: var(--color-accent);
+  display: block; margin-bottom: var(--space-1);
+}
+.menu-list-name {
+  font-family: var(--font-display); font-size: var(--text-lg);
+  font-weight: var(--heading-weight); color: var(--color-text); line-height: 1.2;
+}
+.menu-list-desc { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-1); }
+.menu-list-price {
+  font-family: var(--font-display); font-size: var(--text-lg);
+  color: var(--color-accent); font-weight: var(--heading-weight);
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .menu-list-item { grid-template-columns: 80px 1fr; }
+  .menu-list-price { grid-column: 2; }
+}
+</style>
+<!-- Testimonials -->
+<section class="section testimonials" id="reviews">
+  <div class="testimonials-inner">
+    <div class="section-header reveal">
+      <p class="eyebrow">Guest Reviews</p>
+      <h2 class="section-headline">What Our <em>Guests</em> Say</h2>
+      <p class="section-sub">Trusted by diners across Victoria Island, Lagos.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Cactus Restaurant remains one of the most dependable places to entertain clients on the Island. The food is consistently excellent and the setting always feels composed.</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=80&h=80&fit=crop&q=80&auto=format" alt="Tosin Adebayo" class="testimonial-avatar"/>
+          <div><div class="testimonial-name">Tosin Adebayo</div><div class="testimonial-meta">Victoria Island · Google Review</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">The ambience is elegant without trying too hard, and the service is attentive from arrival to dessert. It works beautifully for both lunch meetings and evening dinners.</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&q=80&auto=format" alt="Ifeoma Nwankwo" class="testimonial-avatar"/>
+          <div><div class="testimonial-name">Ifeoma Nwankwo</div><div class="testimonial-meta">Victoria Island · TripAdvisor</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">I recommend Cactus Restaurant whenever someone asks for a refined dining option in Lagos. The seafood is strong, the room is calm, and the experience feels worth it.</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&q=80&auto=format" alt="Chinedu Okafor" class="testimonial-avatar"/>
+          <div><div class="testimonial-name">Chinedu Okafor</div><div class="testimonial-meta">Victoria Island · Google Review</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <p class="eyebrow">Find Us</p>
+      <h2 class="section-headline">Visit <em>Us</em></h2>
+      <div class="contact-detail"><div class="contact-icon">📍</div><div><div class="contact-label">Address</div><div class="contact-value">20/24 Ozumba Mbadiwe Ave, Victoria Island, Lagos 106104, Lagos, Nigeria</div></div></div>
+      <div class="contact-detail"><div class="contact-icon">📞</div><div><div class="contact-label">Phone</div><div class="contact-value">+234 802 777 7666</div></div></div>
+      <div class="contact-detail"><div class="contact-icon">🕐</div><div><div class="contact-label">Hours</div><div class="contact-value">Mon–Fri: 12pm–10pm  Sat–Sun: 12pm–11pm</div></div></div>
+    </div>
+    <div class="contact-form">
+      <p class="eyebrow">Make a Reservation</p>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="John"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"/></div>
+      </div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+234 800 000 0000"/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Date</label><input type="date"/></div>
+        <div class="form-group"><label>Guests</label><select><option>1 Guest</option><option>2 Guests</option><option>3–4 Guests</option><option>5–8 Guests</option><option>9+ Guests</option></select></div>
+      </div>
+      <div class="form-group"><label>Special Requests</label><textarea placeholder="Dietary requirements, occasions..."></textarea></div>
+      <button class="form-submit">Reserve My Table</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <a href="#" class="footer-logo">Cactus Restaurant</a>
+  <div class="footer-links"><a href="#about">Story</a><a href="#menu">Menu</a><a href="#contact">Contact</a></div>
+  <p class="footer-copy">© 2026 Cactus Restaurant. All rights reserved.</p>
+</footer>
+
+<script>
+  // Sticky nav
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+
+  // Mobile nav
+  function toggleNav() {
+    const links = document.querySelector('.nav-links');
+    const isOpen = links.style.display === 'flex';
+    links.style.cssText = isOpen ? '' : 'display:flex;flex-direction:column;position:absolute;top:64px;right:24px;background:var(--color-surface);padding:20px 32px;border:1px solid var(--color-border);gap:16px;z-index:200';
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
